@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Dialog,
   DialogContent,
@@ -32,6 +32,12 @@ export function EditChecklistDialog({
   existingTitles = [],
 }: EditChecklistDialogProps) {
   const [title, setTitle] = useState(currentTitle);
+
+  useEffect(() => {
+    if (isOpen) {
+      setTitle(currentTitle);
+    }
+  }, [isOpen, currentTitle]);
 
   const valid = isValidTitle(title);
 
